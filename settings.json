@@ -1,0 +1,94 @@
+{
+  "networks": [
+    "heat",
+    "museum",
+    "work",
+    "school",
+    "valley",
+    "snow",
+    "homes",
+    "traffic"
+  ],
+  "design_networks": [
+    "hospital",
+    "freiburg",
+    "co2",
+    "load"
+  ],
+  "repetitions": [
+    0,
+    1,
+    2
+  ],
+  "sensors_per_network": 128,
+  "loss_probability": 0.05,
+  "main_condition": {
+    "tag_bits_in_short_frames": 4,
+    "share_of_long_frames": 0.25,
+    "decision": "12 slots after the message",
+    "threshold": "set on the received messages of the period of operation so that the stated share of them is long"
+  },
+  "true_sender_cost": {
+    "required_share_of_true_senders_percent": 99.0,
+    "free_bits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "average": "equal weight for the networks and for 0 to 7 free bits; with 7 free bits a unique address fits in all networks and costs nothing",
+    "grid_of_long_frame_share": "1/64",
+    "unique_addresses": "lower bound 0.99 - 2^s / N for s free bits and N sensors, zero if the address of D bits fits (s >= D), checked by a simulation on the same messages and losses",
+    "other_numbers_of_sensors": {
+      "free_bits": 4,
+      "repetition": 0,
+      "networks": [
+        "homesN32",
+        "homesN64",
+        "homesN256",
+        "homesN512",
+        "trafficN32",
+        "trafficN64",
+        "trafficN256",
+        "museumN32",
+        "heatN32"
+      ]
+    }
+  },
+  "method": {
+    "logistic_components": 3,
+    "training_iterations": [
+      750,
+      1500
+    ],
+    "examples_per_iteration": 4096,
+    "maximum_learning_rate": 0.008,
+    "hidden_units": [
+      64,
+      64
+    ],
+    "slots_in_confusion_graph": 360,
+    "parts_of_the_day": 4,
+    "ranges_of_the_reading": 8,
+    "weight_for_different_ranges": 0.15,
+    "slots_in_code_table": "min(slots per day, 48)",
+    "memory_weight": 8.0,
+    "memory_decay": 0.75,
+    "rule_exponent": 1.5,
+    "longest_gap_slots": {
+      "loss_below_10_percent": 3,
+      "loss_10_percent_and_more": 6
+    },
+    "candidates_per_sensor": 16,
+    "factor_contradicting_frame_size": 0.02,
+    "recovery_weight": "0.005 + 0.9 (1 - confidence)",
+    "alternations": 3,
+    "iterations_per_alternation": 4,
+    "repetitions_with_shared_change": 2,
+    "loss_probability_in_decoder": "observed loss rate, at least 0.01"
+  },
+  "note": "networks, design_networks, and repetitions are read by the code. The other entries state the values that are defaults in src."
+}
